@@ -1,96 +1,59 @@
-# Predictive Modeling Toolkit
+# Machine Learning from Scratch: Supervised Learning
 
-A machine learning toolkit implementing fundamental supervised learning algorithms from scratch using Python and NumPy.
+> k-nearest neighbours, logistic regression and linear regression, implemented in NumPy without a machine learning library.
+
+## Overview
+
+This is the first of two projects that predict gaming addiction from a gaming and mental health dataset. It classifies the addiction level and predicts the addiction score. The [second project](https://github.com/nehachak1/predictive-modelling-toolkit-2) covers neural networks and clustering.
 
 ## Features
 
-- k-Nearest Neighbors (k-NN)
-  - Classification
-  - Regression
-  - Euclidean and Manhattan distance metrics
+- **k-nearest neighbours** for classification and regression, with Euclidean or Manhattan distance
+- **Logistic regression** for several classes, using softmax and gradient descent
+- **Linear regression** with optional ridge (L2) regularisation
+- **Evaluation** with accuracy, macro F1-score and mean squared error
+- **Plots** for choosing hyperparameters
 
-- Logistic Regression
-  - Binary classification
-  - Gradient descent optimization
+## Tech Stack
 
-- Linear Regression
-  - Ordinary Least Squares
-  - Ridge (L2) Regularization
+Python, NumPy, Matplotlib
+
+## How to Run
+
+```bash
+git clone https://github.com/nehachak1/predictive-modeling-toolkit-1.git
+cd predictive-modeling-toolkit-1
+pip install numpy matplotlib
+
+# k-nearest neighbours
+python main.py --task classification --method knn --K 5
+
+# Logistic regression
+python main.py --task classification --method logistic_regression --lr 0.01 --max_iters 1000
+
+# Linear regression
+python main.py --task regression --method linear_regression
+```
+
+Add `--show_plots` to see the validation plots, or `--test` to train on all the training data and evaluate on the test set. Run the tests with `python test_ms1.py`.
 
 ## Project Structure
 
 ```text
-.
+├── main.py             command-line entry point
 ├── src/
-│   ├── methods/
-│   │   ├── knn.py
-│   │   ├── logistic_regression.py
-│   │   ├── linear_regression.py
-│   │   └── dummy_methods.py
-│   └── utils.py
-├── data/
-├── main.py
-└── README.md
+│   ├── methods/        knn, logistic_regression and linear_regression
+│   └── utils.py        metrics and normalisation
+├── data/               dataset
+└── test_ms1.py         tests
 ```
 
-## Installation
+## Team
 
-```bash
-git clone https://github.com/nehachak1/predictive-modeling-toolkit.git
-cd predictive-modeling-toolkit
+- **Neha Chakraborty:** logistic regression, data processing and the main script, including plots
+- **Alexis Cazal**
+- **Aurélien Néctoux**
 
-pip install numpy matplotlib
-```
+## Course Context
 
-## Usage
-
-### Classification
-
-```bash
-python main.py \
-    --task classification \
-    --method knn \
-    --K 5
-```
-
-### Logistic Regression
-
-```bash
-python main.py \
-    --task classification \
-    --method logistic_regression \
-    --lr 0.01 \
-    --max_iters 1000
-```
-
-### Regression
-
-```bash
-python main.py \
-    --task regression \
-    --method linear_regression
-```
-
-### Hyperparameter Visualization
-
-```bash
-python main.py \
-    --task classification \
-    --method knn \
-    --show_plots
-```
-
-## Evaluation Metrics
-
-### Classification
-- Accuracy
-- Macro F1-Score
-
-### Regression
-- Mean Squared Error (MSE)
-
-## Technologies
-
-- Python
-- NumPy
-- Matplotlib
+Built for **CS-233 Introduction to Machine Learning** at EPFL (milestone 1).
